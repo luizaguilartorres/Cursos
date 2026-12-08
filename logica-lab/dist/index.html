@@ -3,9 +3,10 @@
 
 <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Aprenda HTML, CSS e JavaScript construindo um painel de estudos interativo.">
-    <title>Web Lab · Trilha de aprendizado</title>
+    <meta name="description" content="Aprenda lógica de programação com exercícios de JavaScript e um editor no navegador.">
+    <title>Lógica Lab · Trilha de aprendizado</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="curso.js"></script>
     <script defer src="app.js"></script>
@@ -14,7 +15,7 @@
 <body>
     <header class="top">
         <div class="top-inner">
-            <a class="brand" href="#"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Web<span
+            <a class="brand" href="#"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Lógica<span
                         class="brand-accent">Lab</span></span></a>
             <nav aria-label="Navegação principal"><a href="#trilha">Trilha</a><a href="#projeto">Projeto final</a></nav>
             <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
@@ -23,27 +24,27 @@
     <main class="wrap">
         <section class="hero">
             <div class="hero-copy">
-                <p class="eyebrow"><span></span> CURSO DE DESENVOLVIMENTO WEB</p>
-                <h1>HTML, CSS e<br><em>JavaScript.</em></h1>
-                <p>Do primeiro arquivo HTML à publicação. Aprenda construindo um painel de estudos que funciona no celular e salva suas tarefas.</p>
+                <p class="eyebrow"><span></span> CURSO DE PROGRAMAÇÃO</p>
+                <h1>Lógica de<br><em>programação.</em></h1>
+                <p>Do primeiro algoritmo aos testes. Aprenda a resolver problemas com exemplos em JavaScript que você pode editar e executar nas aulas.</p>
                 <div class="actions"><a class="button primary" id="start" href="#aula-1"><span
                             aria-hidden="true">▷</span> Começar a trilha</a></div>
             </div>
             <div class="terminal" aria-hidden="true">
                 <div class="terminal-bar"><i></i><i></i><i></i><span>app.js</span></div>
                 <div class="terminal-body">
-                    <div><span class="sign">const</span> painel = document.querySelector(</div>
-                    <div class="address"><span class="sign">"#tarefas"</span></div>
-                    <div>);</div><br>
-                    <div>painel.dataset.status = <span class="sign">"pronto"</span>;</div>
-                    <div class="muted">// Seu primeiro projeto web</div>
+                    <div><span class="sign">let</span> minutos = 0;</div>
+                    <div><span class="sign">for</span> (const sessão of [25, 15, 20]) {</div>
+                    <div class="address">minutos += sessão;</div>
+                    <div>}</div><br>
+                    <div>console.log(minutos); <span class="muted">// 60</span></div>
                     <div class="cursor"></div>
                 </div>
             </div>
         </section>
         <section class="dashboard" id="progresso" aria-label="Meu progresso">
             <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span>
-                <div><strong>6 módulos</strong><small>Fundamentos à publicação</small></div>
+                <div><strong>6 módulos</strong><small>Fundamentos ao projeto</small></div>
             </div>
             <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span>
                 <div><strong>18 aulas</strong><small>Com código e exercícios</small></div>
@@ -72,18 +73,18 @@
         </section>
         <section id="projeto" class="project">
             <p class="eyebrow">PROJETO FINAL</p>
-            <h2>Painel de estudos</h2>
-            <p>Crie uma página para organizar o que você quer aprender. Comece com a estrutura HTML, adapte o layout com CSS e adicione filtros e armazenamento com JavaScript.</p>
+            <h2>Relatório de tempo de estudo</h2>
+            <p>Transforme uma lista de sessões em um relatório que mostra quanto tempo você estudou, como esse tempo se divide por matéria e se você atingiu sua meta.</p>
             <h3>Critérios de entrega</h3>
             <ul>
-                <li>Adicione, conclua, reabra e remova tarefas pelo teclado e pelo mouse.</li>
-                <li>Filtre por status e confira se suas tarefas continuam disponíveis após recarregar.</li>
-                <li>Carregue sugestões de um arquivo JSON e exiba uma mensagem quando ele estiver indisponível.</li>
-                <li>Confira o painel em telas estreitas e publique a pasta em uma URL HTTPS.</li>
-            </ul><a class="button primary" href="#aula-18">Abrir aula de publicação</a>
+                <li>Some os minutos e conte as sessões.</li>
+                <li>Agrupe sessões da mesma matéria e calcule seus subtotais.</li>
+                <li>Compare o total com a meta e valide durações e metas inválidas.</li>
+                <li>Teste uma lista vazia e um total exatamente igual à meta.</li>
+            </ul><a class="button primary" href="#aula-18">Abrir projeto no editor</a>
         </section>
     </main>
-    <footer class="wrap">Web Lab <span>·</span> Curso prático em português</footer>
+    <footer class="wrap">Lógica Lab <span>·</span> Curso prático em português</footer>
     <dialog id="lesson" aria-labelledby="lesson-title">
         <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button>
         </div>

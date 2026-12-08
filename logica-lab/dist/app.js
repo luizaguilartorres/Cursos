@@ -3,7 +3,7 @@ const modules = select("#modules");
 const dialog = select("#lesson");
 const content = select("#lesson-content");
 const lessons = [];
-const storageKey = "web-lab-progress";
+const storageKey = "logica-lab-progress";
 let completed = new Set();
 
 try {
@@ -66,6 +66,85 @@ function refreshProgress() {
 let returnHash = "";
 let returnFocus = null;
 
+function createEditor(language, example) {
+  const code = element("section", "", "code");
+  const header = element("div", "", "code-head");
+  const tools = element("div", "", "editor-tools");
+  const reset = element("button", "Restaurar exemplo", "button");
+  const run = element("button", "Executar", "button primary");
+  const input = element("textarea", "", "editor-input");
+  input.setAttribute("aria-label", "Código JavaScript");
+  input.spellcheck = false;
+  input.rows = Math.max(5, Math.min(14, example.split("\n").length + 1));
+  input.value = example;
+  const output = element("pre", "", "editor-output");
+  output.setAttribute("aria-label", "Saída do programa");
+  output.setAttribute("role", "status");
+  output.textContent = "A saída aparece aqui.";
+  reset.addEventListener("click", () => {
+    input.value = example;
+    output.textContent = "Exemplo restaurado.";
+  });
+  run.addEventListener("click", () => {
+    const program = [
+      "{",
+      '  const send = self.postMessage.bind(self);',
+      '  let lines = 0;',
+      '  const write = (...values) => {',
+      '    if (lines++ >= 80) return;',
+      '    const line = values.map((value) => {',
+      '      if (typeof value !== "object" || value === null) return String(value);',
+      '      try { return JSON.stringify(value); } catch { return String(value); }',
+      '    }).join(" ");',
+      '    send({ line: line.slice(0, 1800) });',
+      '  };',
+      '  ((console) => {',
+      input.value,
+      '  })({ log: write, info: write, warn: write, error: write });',
+      '  send({ done: true });',
+      "}",
+    ].join("\n");
+    output.textContent = "";
+    const url = URL.createObjectURL(new Blob([program], { type: "text/javascript" }));
+    let worker;
+    try {
+      worker = new Worker(url);
+    } catch {
+      output.textContent = "O navegador não conseguiu iniciar a execução.";
+      URL.revokeObjectURL(url);
+      return;
+    }
+    run.disabled = true;
+    reset.disabled = true;
+    const lines = [];
+    const finish = (message) => {
+      clearTimeout(timeout);
+      worker.terminate();
+      URL.revokeObjectURL(url);
+      if (message) lines.push(message);
+      output.textContent = lines.join("\n") || "Execução concluída sem saída.";
+      run.disabled = false;
+      reset.disabled = false;
+    };
+    const timeout = setTimeout(() => finish("Tempo limite atingido. Confira a condição de parada."), 2000);
+    worker.onmessage = ({ data }) => {
+      if (typeof data?.line === "string" && lines.length < 80) {
+        lines.push(data.line.slice(0, 1800));
+      } else if (data?.done === true) {
+        finish();
+      }
+    };
+    worker.onerror = (event) => {
+      event.preventDefault();
+      finish(event.message || "Erro ao executar. Confira a sintaxe do código.");
+    };
+  });
+  tools.append(reset, run);
+  header.append(element("span", language), tools);
+  code.append(header, input, output);
+  return code;
+}
+
 function readHash() {
   const match = location.hash.match(/^#aula-(\d+)$/);
   const lesson = match && lessons[Number(match[1]) - 1];
@@ -81,26 +160,7 @@ function readHash() {
   heading.id = "lesson-title";
   const list = element("ol");
   for (const step of steps) list.append(element("li", step));
-  const code = element("div", "", "code");
-  const codeHead = element("div", "", "code-head");
-  const copy = element("button", "Copiar código", "button");
-  const pre = element("pre");
-  pre.append(element("code", example));
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(example);
-      copy.textContent = "Copiado";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(pre);
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      copy.textContent = "Selecionado para copiar";
-    }
-  });
-  codeHead.append(element("span", file), copy);
-  code.append(codeHead, pre);
+  const code = createEditor(file, example);
   const practice = element("section", "", "exercise");
   const solution = element("details");
   solution.append(element("summary", "Ver dica"), element("p", hint));
