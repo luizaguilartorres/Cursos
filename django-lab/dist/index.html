@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Aprenda Django na prática, do primeiro projeto ao deploy.">
+    <title>Django Lab · Trilha de aprendizado</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#"><span class="logo" aria-hidden="true">dj</span><span>Django<span
+                        class="brand-accent">Lab</span></span></a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Trilha</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> CURSO DE DESENVOLVIMENTO WEB</p>
+                <h1>Aprenda Django.<br><em>Do zero ao avançado.</em></h1>
+                <p>Crie aplicações web com Python. Da primeira rota ao deploy, construa um blog completo enquanto
+                    aprende.</p>
+                <div class="actions"><a class="button primary" id="start" href="#aula-1"><span
+                            aria-hidden="true">▷</span> Começar a trilha</a></div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>terminal</span></div>
+                <div class="terminal-body">
+                    <div><b>~</b> <span class="sign">$</span> python manage.py runserver</div><br>
+                    <div class="muted">Performing system checks...</div>
+                    <div class="muted">System check identified no issues.</div><br>
+                    <div><span class="sign">✓</span> Starting development server at</div>
+                    <div class="sign address">http://127.0.0.1:8000/</div>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span>
+                <div><strong>6 módulos</strong><small>Fundamentos ao deploy</small></div>
+            </div>
+            <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span>
+                <div><strong>18 aulas</strong><small>Com código e exercícios</small></div>
+            </div>
+            <div class="metric progress"><span class="metric-icon peach" aria-hidden="true">◔</span>
+                <div><strong id="count">0 de 18 concluídas</strong>
+                    <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0"
+                        aria-valuemax="18" aria-valuenow="0"><span id="bar"></span></div><small>Progresso neste
+                        navegador</small>
+                </div>
+            </div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">PLANO DE ESTUDOS</p>
+                    <h2>Trilha de aprendizado</h2>
+                </div>
+                <div class="filters" role="group" aria-label="Filtrar por nível"><button aria-pressed="true"
+                        data-level="Todos">Todos</button><button aria-pressed="false"
+                        data-level="Iniciante">Iniciante</button><button aria-pressed="false"
+                        data-level="Intermediário">Intermediário</button><button aria-pressed="false"
+                        data-level="Avançado">Avançado</button></div>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="projeto" class="project">
+            <p class="eyebrow">PROJETO FINAL</p>
+            <h2>Um blog pronto para publicar</h2>
+            <p>Use o mesmo projeto em toda a trilha. Ao final, seu blog terá uma área de administração, cadastro e
+                edição de artigos, permissões por autor, uma API de leitura e testes.</p>
+            <h3>Critérios de entrega</h3>
+            <ul>
+                <li>Artigos publicados aparecem na página inicial. Rascunhos ficam fora da listagem pública e da API.
+                </li>
+                <li>Somente o autor pode editar seu próprio artigo pela interface do blog.</li>
+                <li>Os testes cobrem listagem, rascunhos e permissões.</li>
+                <li>A configuração de produção usa HTTPS e passa pela revisão de deploy.</li>
+            </ul><a class="button primary" href="#aula-18">Abrir aula de publicação</a>
+        </section>
+    </main>
+    <footer class="wrap">Django Lab <span>·</span> Curso prático em português</footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button>
+        </div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+
+</html>
