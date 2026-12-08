@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Curso de SQL, HTTP, HTTPS e APIs com SQLite no navegador.">
+  <title>Dados Lab · SQL, HTTP e APIs</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/sql-wasm-inline.js"></script>
+  <script defer src="esquema.js"></script>
+  <script defer src="curso.js"></script>
+  <script defer src="laboratorio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#"><span class="logo" aria-hidden="true">DB</span><span>Dados<span class="brand-accent">Lab</span></span></a>
+      <nav aria-label="Navegação principal"><a href="#trilha">Trilha</a><a href="#laboratorio">Laboratório</a><a href="#projeto">Projeto final</a></nav>
+      <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CURSO PRÁTICO EM PORTUGUÊS</p>
+        <h1>Banco de dados<br><em>e APIs.</em></h1>
+        <p>Aprenda a guardar e consultar dados com SQL e a conectar sistemas pela web com HTTP, HTTPS e JSON.</p>
+        <div class="actions">
+          <a class="button primary" id="start" href="#aula-1"><span aria-hidden="true">▷</span> Começar a trilha</a>
+          <a class="button" href="#laboratorio">Testar no laboratório</a>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>Biblioteca</span></div>
+        <div class="terminal-body">
+          <div><span class="sign">GET</span> /api/livros?ano=2018</div>
+          <div class="muted">Accept: application/json</div><br>
+          <div><span class="sign">SELECT</span> titulo, ano</div>
+          <div><span class="sign">FROM</span> livros <span class="sign">WHERE</span> ano = 2018;</div><br>
+          <div><span class="sign">200 OK</span> <span class="muted">· 2 livros encontrados</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="dashboard" id="progresso" aria-label="Meu progresso">
+      <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span><div><strong>6 módulos</strong><small>Do banco à API</small></div></div>
+      <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span><div><strong>18 aulas</strong><small>Com código e exercícios</small></div></div>
+      <div class="metric progress"><span class="metric-icon peach" aria-hidden="true">◔</span><div><strong id="count">0 de 18 concluídas</strong><div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><span id="bar"></span></div><small>Progresso neste navegador</small></div></div>
+    </section>
+    <section id="trilha" class="track">
+      <div class="section-head">
+        <div><p class="eyebrow">PLANO DE ESTUDOS</p><h2>Trilha de aprendizado</h2></div>
+        <div class="filters" role="group" aria-label="Filtrar por nível">
+          <button type="button" aria-pressed="true" data-level="Todos">Todos</button>
+          <button type="button" aria-pressed="false" data-level="Iniciante">Iniciante</button>
+          <button type="button" aria-pressed="false" data-level="Intermediário">Intermediário</button>
+          <button type="button" aria-pressed="false" data-level="Avançado">Avançado</button>
+        </div>
+      </div>
+      <div id="modules" class="modules"></div>
+    </section>
+    <section id="laboratorio" class="labs track">
+      <div class="section-head"><div><p class="eyebrow">PRÁTICA NO NAVEGADOR</p><h2>Laboratório</h2></div></div>
+      <div class="lab-grid">
+        <section class="lab-panel" id="sql">
+          <h3>Editor de SQL</h3>
+          <p>A consulta roda em uma cópia nova do catálogo a cada execução. Inclua várias instruções no mesmo bloco para observar alterações.</p>
+          <form id="sql-form">
+            <label for="sql-input">Código SQLite</label>
+            <textarea id="sql-input" rows="8" spellcheck="false">SELECT id, titulo, ano
+FROM livros
+ORDER BY id;</textarea>
+            <button class="button primary" type="submit">Executar SQL</button>
+          </form>
+          <p id="sql-status" role="status">Execute o código para ver o resultado.</p>
+          <div id="sql-results"></div>
+        </section>
+        <section class="lab-panel" id="http">
+          <h3>Simulador de API</h3>
+          <p>Envie requisições para a biblioteca de exemplo. As respostas são simuladas no navegador e os livros criados ficam disponíveis até recarregar.</p>
+          <form id="http-form">
+            <div class="request-fields">
+              <label for="http-method">Método
+                <select id="http-method"><option>GET</option><option>POST</option></select>
+              </label>
+              <label for="http-path">Caminho e parâmetros
+                <input id="http-path" type="text" value="/api/livros?ano=2018" required spellcheck="false">
+              </label>
+            </div>
+            <label id="http-body-label" for="http-body" hidden>Corpo JSON
+              <textarea id="http-body" rows="5" spellcheck="false">{
+  "titulo": "Caderno de Viagem",
+  "ano": 2024,
+  "autor_id": 1
+}</textarea>
+            </label>
+            <button class="button primary" type="submit">Enviar requisição</button>
+          </form>
+          <p id="http-status" role="status">Envie para comparar as mensagens.</p>
+          <div id="http-messages" hidden>
+            <h4>Requisição</h4><pre id="http-request"></pre>
+            <h4>Resposta</h4><pre id="http-response"></pre>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="projeto" class="project">
+      <p class="eyebrow">PROJETO FINAL</p>
+      <h2>API de uma biblioteca</h2>
+      <p>Rode uma API em Python que consulta e grava livros num arquivo SQLite. Baixe os dois arquivos na mesma pasta e siga as aulas de integração e testes.</p>
+      <div class="actions">
+        <a class="button primary" href="#aula-16">Abrir a aula do projeto</a>
+        <a class="button" href="biblioteca.py" download>Baixar biblioteca.py</a>
+        <a class="button" href="biblioteca.sql" download>Baixar biblioteca.sql</a>
+      </div>
+      <h3>Critérios de entrega</h3>
+      <ul>
+        <li>Liste livros, filtre por ano e consulte um livro pelo identificador.</li>
+        <li>Cadastre um livro com POST e confirme que ele permanece após reiniciar o servidor.</li>
+        <li>Diferencie uma lista vazia, um identificador ausente e uma entrada inválida pelos códigos HTTP.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Dados Lab</span> · Referências
+    <a href="https://www.sqlite.org/lang.html">SQL no SQLite</a>
+    <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview">HTTP na MDN</a>
+    <a href="https://developer.mozilla.org/en-US/docs/Glossary/HTTPS">HTTPS na MDN</a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Fetch na MDN</a>
+  </footer>
+  <dialog id="lesson" aria-labelledby="lesson-title">
+    <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button></div>
+    <article tabindex="-1" id="lesson-content"></article>
+  </dialog>
+  <noscript>Ative o JavaScript para usar o laboratório e abrir as aulas.</noscript>
+</body>
+</html>

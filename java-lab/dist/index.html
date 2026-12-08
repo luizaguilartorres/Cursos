@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Aprenda Java com exemplos compiláveis, exercícios e uma agenda de estudos como projeto final.">
+    <title>Java Lab · Trilha de aprendizado</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#"><span class="logo" aria-hidden="true">J</span><span>Java<span
+                        class="brand-accent">Lab</span></span></a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Trilha</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> CURSO PRÁTICO EM PORTUGUÊS</p>
+                <h1>Aprenda Java.<br><em>Do zero ao avançado.</em></h1>
+                <p>Da primeira compilação a uma aplicação completa. Pratique com exemplos para baixar e executar usando o JDK 21 ou superior.</p>
+                <div class="actions"><a class="button primary" id="start" href="#aula-1"><span
+                            aria-hidden="true">▷</span> Começar a trilha</a></div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>terminal</span></div>
+                <div class="terminal-body">
+                    <div><span class="sign">$</span> javac -encoding UTF-8 Main.java</div>
+                    <div class="muted">// Código-fonte compilado para Main.class</div><br>
+                    <div><span class="sign">$</span> java Main</div>
+                    <div class="sign">Olá, Java!</div>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span>
+                <div><strong>6 módulos</strong><small>Do JDK à aplicação</small></div>
+            </div>
+            <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span>
+                <div><strong>18 aulas</strong><small>Com código e exercícios</small></div>
+            </div>
+            <div class="metric progress"><span class="metric-icon peach" aria-hidden="true">◔</span>
+                <div><strong id="count">0 de 18 concluídas</strong>
+                    <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0"
+                        aria-valuemax="18" aria-valuenow="0"><span id="bar"></span></div><small>Progresso neste
+                        navegador</small>
+                </div>
+            </div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">PLANO DE ESTUDOS</p>
+                    <h2>Trilha de aprendizado</h2>
+                </div>
+                <div class="filters" role="group" aria-label="Filtrar por nível"><button aria-pressed="true"
+                        data-level="Todos">Todos</button><button aria-pressed="false"
+                        data-level="Iniciante">Iniciante</button><button aria-pressed="false"
+                        data-level="Intermediário">Intermediário</button><button aria-pressed="false"
+                        data-level="Avançado">Avançado</button></div>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="projeto" class="project">
+            <p class="eyebrow">PROJETO FINAL</p>
+            <h2>Agenda de estudos no terminal</h2>
+            <p>Crie uma aplicação que cadastra tarefas, filtra pendências, marca conclusões e guarda as mudanças em um arquivo. Use o JDK para compilar o programa e os testes.</p>
+            <h3>Critérios de entrega</h3>
+            <ul>
+                <li>Adicione e liste tarefas com identificadores únicos.</li>
+                <li>Marque uma tarefa como concluída e confira a lista de pendências.</li>
+                <li>Feche a agenda e abra de novo para verificar os dados gravados.</li>
+                <li>Execute os testes de cadastro, conclusão, persistência e validação.</li>
+            </ul>
+            <div class="actions">
+                <a class="button primary" href="#aula-17">Abrir a aula do projeto</a>
+                <a class="button" href="AgendaEstudos.java" download>Baixar agenda</a>
+                <a class="button" href="TesteAgenda.java" download>Baixar testes</a>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">
+        <span>Java Lab</span> · Referências
+        <a href="https://dev.java/learn/getting-started/">Primeiros passos com Java</a>
+        <a href="https://adoptium.net/temurin/releases/?version=21">JDK 21</a>
+        <a href="https://docs.oracle.com/en/java/javase/21/docs/api/index.html">Documentação do Java 21</a>
+    </footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button>
+        </div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+
+</html>

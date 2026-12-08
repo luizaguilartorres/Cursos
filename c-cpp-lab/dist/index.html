@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Aprenda C17 e C++20 com exemplos para baixar, exercícios e um placar que você implementa nas duas linguagens.">
+    <title>C e C++ Lab · Trilha de aprendizado</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#"><span class="logo" aria-hidden="true">C</span><span>C &amp; C++<span
+                        class="brand-accent">Lab</span></span></a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#ferramentas">Instalação</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> CURSO PRÁTICO EM PORTUGUÊS</p>
+                <h1>Aprenda C e C++.<br><em>Do código ao executável.</em></h1>
+                <p>Aprenda as duas linguagens com exemplos em C17 e C++20. Compare como elas trabalham com dados, memória e arquivos.</p>
+                <div class="actions"><a class="button primary" id="start" href="#aula-1"><span
+                            aria-hidden="true">▷</span> Começar a trilha</a></div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>terminal</span></div>
+                <div class="terminal-body">
+                    <div><span class="sign">$</span> gcc -std=c17 placar.c -o placar-c</div>
+                    <div><span class="sign">$</span> g++ -std=c++20 placar.cpp -o placar-cpp</div><br>
+                    <div><span class="sign">$</span> ./placar-cpp placar.txt</div>
+                    <div class="muted">Classificação</div>
+                    <div>1. Bia · 28 pontos</div>
+                    <div>2. Lia · 28 pontos</div>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span>
+                <div><strong>8 módulos</strong><small>Trilhas de C e C++</small></div>
+            </div>
+            <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span>
+                <div><strong>24 aulas</strong><small>Com código e exercícios</small></div>
+            </div>
+            <div class="metric progress"><span class="metric-icon peach" aria-hidden="true">◔</span>
+                <div><strong id="count">0 de 24 concluídas</strong>
+                    <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0"
+                        aria-valuemax="24" aria-valuenow="0"><span id="bar"></span></div><small>Progresso neste
+                        navegador</small>
+                </div>
+            </div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">PLANO DE ESTUDOS</p>
+                    <h2>Trilha de aprendizado</h2>
+                </div>
+                <div class="filters" role="group" aria-label="Filtrar por linguagem">
+                    <button type="button" aria-pressed="true" data-language="Todas">Todas as aulas</button>
+                    <button type="button" aria-pressed="false" data-language="C">C</button>
+                    <button type="button" aria-pressed="false" data-language="C++">C++</button>
+                </div>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="ferramentas" class="project">
+            <p class="eyebrow">PREPARE O COMPUTADOR</p>
+            <h2>Instale o compilador</h2>
+            <p>No Windows, instale o MSYS2 pelo link no rodapé e abra o terminal <strong>MSYS2 UCRT64</strong>. Execute o comando de instalação abaixo. Se já usa GCC em outro sistema, confira as versões dos compiladores.</p>
+            <pre class="install-code"><code>pacman -S mingw-w64-ucrt-x86_64-gcc
+gcc --version
+g++ --version</code></pre>
+            <p>Se usa Clang, use <code>clang</code> e <code>clang++</code> no lugar de <code>gcc</code> e <code>g++</code>, mantendo as opções de padrão e avisos das aulas.</p>
+        </section>
+        <section id="projeto" class="project">
+            <p class="eyebrow">PROJETO FINAL</p>
+            <h2>Um placar em duas linguagens</h2>
+            <p>As duas versões leem o mesmo <code>placar.txt</code>, validam as pontuações e desempatam a classificação pelo nome. Compare o array de structs em C com o vetor e os fluxos de C++.</p>
+            <div class="actions">
+                <a class="button primary" href="#aula-12">Abrir projeto em C</a>
+                <a class="button primary" href="#aula-24">Abrir projeto em C++</a>
+                <a class="button" href="placar.txt" download>Baixar dados de exemplo</a>
+            </div>
+            <div class="actions project-downloads">
+                <a class="button" href="placar.c" download>Baixar placar.c</a>
+                <a class="button" href="placar.cpp" download>Baixar placar.cpp</a>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">
+        <span>C e C++ Lab</span> · Referências
+        <a href="https://www.msys2.org/">Instalar MSYS2 no Windows</a>
+        <a href="https://www.msys2.org/docs/environments/">Ambientes do MSYS2</a>
+        <a href="https://gcc.gnu.org/onlinedocs/gcc/Standards.html">Padrões aceitos pelo GCC</a>
+    </footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button>
+        </div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+
+</html>

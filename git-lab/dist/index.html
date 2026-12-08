@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Curso em português de Git e GitHub com um laboratório de versionamento no navegador.">
+  <title>Git Lab · Git e GitHub</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="curso.js"></script>
+  <script defer src="laboratorio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#"><span class="logo" aria-hidden="true">git</span><span>Git<span class="brand-accent">Lab</span></span></a>
+      <nav aria-label="Navegação principal"><a href="#trilha">Trilha</a><a href="#laboratorio">Laboratório</a><a href="#projeto">Projeto final</a></nav>
+      <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CURSO PRÁTICO EM PORTUGUÊS</p>
+        <h1>Git e GitHub.<br><em>Do zero ao portfólio.</em></h1>
+        <p>Aprenda a registrar mudanças, trabalhar com branches e apresentar seus projetos no GitHub.</p>
+        <div class="actions">
+          <a class="button primary" id="start" href="#aula-1"><span aria-hidden="true">▷</span> Começar a trilha</a>
+          <a class="button" href="#laboratorio">Testar no laboratório</a>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>terminal</span></div>
+        <div class="terminal-body">
+          <div><span class="sign">$</span> git status --short</div>
+          <div class="muted"> M README.md</div><br>
+          <div><span class="sign">$</span> git add README.md</div>
+          <div><span class="sign">$</span> git commit -m "Documenta projeto"</div><br>
+          <div><span class="sign">[main a41b8e2]</span> Documenta projeto</div>
+        </div>
+      </div>
+    </section>
+    <section class="dashboard" id="progresso" aria-label="Meu progresso">
+      <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span><div><strong>6 módulos</strong><small>Do primeiro commit ao portfólio</small></div></div>
+      <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span><div><strong>18 aulas</strong><small>Com código e exercícios</small></div></div>
+      <div class="metric progress"><span class="metric-icon peach" aria-hidden="true">◔</span><div><strong id="count">0 de 18 concluídas</strong><div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><span id="bar"></span></div><small>Progresso neste navegador</small></div></div>
+    </section>
+    <section id="trilha" class="track">
+      <div class="section-head">
+        <div><p class="eyebrow">PLANO DE ESTUDOS</p><h2>Trilha de aprendizado</h2></div>
+        <div class="filters" role="group" aria-label="Filtrar por nível">
+          <button type="button" aria-pressed="true" data-level="Todos">Todos</button>
+          <button type="button" aria-pressed="false" data-level="Iniciante">Iniciante</button>
+          <button type="button" aria-pressed="false" data-level="Intermediário">Intermediário</button>
+          <button type="button" aria-pressed="false" data-level="Avançado">Avançado</button>
+        </div>
+      </div>
+      <div id="modules" class="modules"></div>
+    </section>
+    <section id="laboratorio" class="labs track">
+      <div class="section-head"><div><p class="eyebrow">PRÁTICA NO NAVEGADOR</p><h2>Laboratório de Git</h2></div></div>
+      <div class="lab-panel">
+        <p>Edite o README e use os comandos para ver como uma mudança passa da área de trabalho ao histórico. O simulador trabalha com um arquivo de exemplo.</p>
+        <dl class="git-state">
+          <div><dt>Área de trabalho</dt><dd id="git-working"></dd></div>
+          <div><dt>Preparação</dt><dd id="git-staged"></dd></div>
+          <div><dt>Último commit em <code id="git-branch"></code></dt><dd id="git-head"></dd></div>
+        </dl>
+        <div class="lab-grid">
+          <div>
+            <label for="git-editor">README.md</label>
+            <textarea id="git-editor" rows="9" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <form id="git-form">
+              <label for="git-command">Comando Git</label>
+              <div class="git-input-row">
+                <input id="git-command" type="text" value="git status" required spellcheck="false" autocomplete="off">
+                <button class="button primary" type="submit">Executar</button>
+              </div>
+            </form>
+            <pre id="git-output" role="status" aria-label="Saída do Git"></pre>
+            <p class="git-branch-list">Branches <code id="git-branches"></code></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button" type="button" data-command="git status">Ver status</button>
+          <button class="button" type="button" data-command="git diff">Ver diferenças</button>
+          <button class="button" type="button" data-command="git add README.md">Preparar README</button>
+          <button class="button" type="button" id="git-reset">Reiniciar simulação</button>
+        </div>
+        <details class="git-help">
+          <summary>Comandos do laboratório</summary>
+          <p>Edite o README. Depois, execute cada linha separadamente e confira o estado entre os comandos.</p>
+          <pre>git status
+git diff
+git add README.md
+git diff --staged
+git commit -m "Atualiza README"
+git log --oneline
+git switch -c docs
+# Edite, prepare e grave outra mudança em docs.
+git switch main
+git merge --ff-only docs
+git log --oneline --all</pre>
+        </details>
+      </div>
+    </section>
+    <section id="projeto" class="project">
+      <p class="eyebrow">PROJETO FINAL</p>
+      <h2>Seu portfólio no GitHub</h2>
+      <p>Escolha um exercício ou projeto seu. Registre as etapas com Git, escreva um README que ensine a usar o projeto e revise uma melhoria por pull request.</p>
+      <div class="actions">
+        <a class="button primary" href="#aula-16">Começar o portfólio</a>
+        <a class="button" href="#aula-10">Aprender a enviar para o GitHub</a>
+      </div>
+      <h3>Critérios de entrega</h3>
+      <ul>
+        <li>README com objetivo, instruções reproduzíveis e exemplo de uso.</li>
+        <li>Histórico com commits pequenos e mensagens claras.</li>
+        <li>Uma pull request integrada e uma tag que marca a versão apresentada.</li>
+        <li>Visibilidade revisada e link acessível para quem precisa ver o trabalho.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Git Lab</span> · Referências
+    <a href="https://git-scm.com/install/windows">Instalar o Git no Windows</a>
+    <a href="https://git-scm.com/book/pt-br/v2">Livro Pro Git</a>
+    <a href="https://docs.github.com/pt/get-started/git-basics/managing-remote-repositories">Repositórios remotos</a>
+    <a href="https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request">Pull requests</a>
+  </footer>
+  <dialog id="lesson" aria-labelledby="lesson-title">
+    <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button></div>
+    <article tabindex="-1" id="lesson-content"></article>
+  </dialog>
+  <noscript>Ative o JavaScript para usar o laboratório e abrir as aulas.</noscript>
+</body>
+</html>
