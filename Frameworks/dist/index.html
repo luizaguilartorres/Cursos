@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Aprenda frameworks, bibliotecas e ferramentas usadas em projetos web, mobile, desktop, dados e automação.">
+    <title>Frameworks Lab · Academia Dev</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="../../Academia%20Dev/dist/index.html#cursos">Academia Dev</a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso">Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>Frameworks.<br><em>Aprenda na prática.</em></h1>
+                <p>Escolha a linguagem que você já estuda. Crie uma interface, uma API ou um relatório e pratique com exemplos que você pode copiar e baixar.</p>
+                <div class="actions"><a class="button primary" id="start" href="#aula-1">Começar a trilha</a></div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><span>Painel de estudos</span></div>
+                <div class="terminal-body">
+                    <div class="muted">JavaScript · 25 min</div>
+                    <div class="muted">Python · 35 min</div><br>
+                    <div class="sign">Total · 60 min</div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><div><strong id="track-count"></strong><small>Por linguagem</small></div></div>
+            <div class="metric"><div><strong id="lesson-count"></strong><small>Com código e exercícios</small></div></div>
+            <div class="metric progress"><div>
+                <strong id="count"></strong>
+                <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0" aria-valuenow="0"><span id="bar"></span></div>
+                <small>Progresso neste navegador</small>
+            </div></div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <h2>Trilha de aprendizado</h2>
+                <label class="language-filter" for="language">Linguagem <select id="language"></select></label>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="projeto" class="project">
+            <h2>Projeto final · Painel de estudos</h2>
+            <p>Escolha uma tecnologia de uma trilha e use os exemplos das aulas como ponto de partida. O painel lista sessões de estudo e calcula o total de minutos.</p>
+            <ul>
+                <li><strong>Interfaces.</strong> Mostre duas sessões e permita adicionar uma de 15 minutos com um botão. Atualize o total na tela.</li>
+                <li><strong>APIs.</strong> Mostre os dados em <code>GET /sessoes</code> e o total em <code>GET /resumo</code>. Adapte o exemplo de parâmetro para filtrar por matéria.</li>
+                <li><strong>SQL e VBA.</strong> Agrupe sessões por matéria, confira o total e valide entradas antes de emitir o relatório.</li>
+                <li><strong>Verificação.</strong> Parta de 25 e 35 minutos, confira o total de 60, depois acrescente 15 e confira o total de 75. Verifique também o comportamento com uma lista vazia.</li>
+            </ul>
+        </section>
+    </main>
+    <footer class="wrap">
+        <a href="../../Academia%20Dev/dist/index.html#cursos">Voltar ao catálogo</a>
+        <a href="https://survey.stackoverflow.co/2026/technology/data">Pesquisa de tecnologias do Stack Overflow</a>
+    </footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button></div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+</html>
