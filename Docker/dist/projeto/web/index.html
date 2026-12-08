@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Diário de estudos</title>
+    <style>
+        body { max-width: 680px; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; background: #122033; color: #f3f8ff; }
+        form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+        label { display: grid; gap: .2rem; }
+        input, button { font: inherit; padding: .45rem .65rem; border-radius: .35rem; border: 1px solid #6787a5; }
+        button { background: #91d5ff; color: #122033; font-weight: 700; cursor: pointer; }
+        ul { padding-left: 1.3rem; }
+        #mensagem { min-height: 1.5rem; color: #bad9f4; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Diário de estudos</h1>
+        <form id="sessao">
+            <label>Matéria <input name="materia" maxlength="80" required></label>
+            <label>Minutos <input name="minutos" type="number" min="1" max="1440" step="1" required></label>
+            <button type="submit">Registrar</button>
+        </form>
+        <p id="mensagem" role="status"></p>
+        <h2>Sessões</h2>
+        <p id="total">Total: 0 min</p>
+        <ul id="lista"></ul>
+    </main>
+    <script>
+        const form = document.querySelector("#sessao");
+        const mensagem = document.querySelector("#mensagem");
+        const lista = document.querySelector("#lista");
+        const total = document.querySelector("#total");
+
+        async function requisitar(opcoes) {
+            const resposta = await fetch("/api/sessoes", opcoes);
+            if (!resposta.headers.get("content-type")?.includes("application/json")) {
+                throw new Error("A API não respondeu. Confira os serviços no terminal.");
+            }
+            const dados = await resposta.json();
+            if (!resposta.ok) throw new Error(dados.erro);
+            return dados;
+        }
+
+        async function atualizar() {
+            const { sessoes, total: minutos } = await requisitar();
+            total.textContent = "Total: " + minutos + " min";
+            lista.replaceChildren(...sessoes.map(sessao => {
+                const item = document.createElement("li");
+                item.textContent = sessao.materia + " · " + sessao.minutos + " min";
+                return item;
+            }));
+        }
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const botao = form.querySelector("button");
+            botao.disabled = true;
+            const campos = new FormData(form);
+            try {
+                await requisitar({
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ materia: campos.get("materia"), minutos: Number(campos.get("minutos")) })
+                });
+                form.reset();
+                mensagem.textContent = "Sessão registrada.";
+                try {
+                    await atualizar();
+                } catch {
+                    mensagem.textContent = "Sessão registrada. Recarregue para atualizar a lista.";
+                }
+            } catch (erro) {
+                mensagem.textContent = erro.message;
+            } finally {
+                botao.disabled = false;
+            }
+        });
+
+        atualizar().catch(erro => { mensagem.textContent = erro.message; });
+    </script>
+</body>
+</html>

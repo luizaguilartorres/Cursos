@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Aprenda Docker na prática com imagens, contêineres, volumes, redes e um projeto em Docker Compose.">
+    <title>Docker na prática · Academia Dev</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body data-course="docker">
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="../../Academia%20Dev/dist/index.html#cursos">Academia Dev</a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso">Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>Docker.<br><em>Do primeiro contêiner ao Compose.</em></h1>
+                <p>Construa imagens, conecte serviços e mantenha os dados entre recriações de contêineres. Pratique em um computador com Docker e Docker Compose instalados.</p>
+                <div class="actions">
+                    <a class="button primary" id="start" href="#aula-1">Começar a trilha</a>
+                    <a class="button" href="projeto-docker.zip" download>Baixar projeto de prática</a>
+                </div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><span>Terminal · Projeto de estudos</span></div>
+                <div class="terminal-body">
+                    <div><span class="sign">$</span> docker compose up --build -d</div><br>
+                    <div class="muted">API · saudável</div>
+                    <div class="muted">Web · 127.0.0.1:8082</div>
+                    <div class="muted">Dados · volume nomeado</div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><div><strong id="module-count"></strong><small>Da base ao projeto</small></div></div>
+            <div class="metric"><div><strong id="lesson-count"></strong><small>Com comandos e exercícios</small></div></div>
+            <div class="metric progress"><div>
+                <strong id="count"></strong>
+                <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0" aria-valuenow="0"><span id="bar"></span></div>
+                <small>Progresso neste navegador</small>
+            </div></div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <h2>Trilha de aprendizado</h2>
+                <div class="filters" role="group" aria-label="Filtrar por nível">
+                    <button aria-pressed="true" data-level="Todos">Todos</button>
+                    <button aria-pressed="false" data-level="Iniciante">Iniciante</button>
+                    <button aria-pressed="false" data-level="Intermediário">Intermediário</button>
+                    <button aria-pressed="false" data-level="Avançado">Avançado</button>
+                </div>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="projeto" class="project">
+            <h2>Projeto final · Diário de estudos</h2>
+            <p>Rode uma interface Nginx e uma API Python com Docker Compose. A API usa SQLite num volume nomeado. O site fica disponível em <code>http://127.0.0.1:8082</code>.</p>
+            <ul>
+                <li>Suba os dois serviços e confira o estado da API com <code>docker compose ps</code>.</li>
+                <li>Registre duas sessões de 25 e 35 minutos e confirme o total de 60.</li>
+                <li>Confira a resposta de saúde e acompanhe os logs da API.</li>
+                <li>Recrie os contêineres e confirme que o volume preserva as sessões.</li>
+            </ul>
+            <div class="actions">
+                <a class="button primary" href="#aula-16">Começar o projeto</a>
+                <a class="button" href="projeto/README.md">Ver instruções do projeto</a>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">
+        <a href="https://docs.docker.com/get-started/">Guia do Docker</a>
+        <a href="https://docs.docker.com/compose/">Docker Compose</a>
+        <a href="../../Infra/dist/index.html">Curso de Infraestrutura</a>
+    </footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button></div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+</html>

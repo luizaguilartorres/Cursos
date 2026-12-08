@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Importe CSVs, trate erros e combine arquivos usando o Power Query no Excel para Windows. Aprenda pela interface e acompanhe as etapas equivalentes na linguagem M.">
+    <title>Power Query · Academia Dev</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body data-course="powerquery">
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="../../Academia%20Dev/dist/index.html#cursos">Academia Dev</a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso">Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1>Power Query.<br><em>Transforme dados.</em></h1>
+                <p>Importe CSVs, trate erros e combine arquivos usando o Power Query no Excel para Windows. Aprenda pela interface e acompanhe as etapas equivalentes na linguagem M.</p>
+                <div class="actions">
+                    <a class="button primary" id="start" href="#aula-1">Começar a trilha</a>
+                    <a class="button" href="projeto/dados-power-query.zip" download>Baixar arquivos de prática</a>
+                </div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><span>Resumo por mês · Power Query</span></div>
+                <div class="terminal-body">
+                    <div>Janeiro · 95 min</div>
+                    <div>Fevereiro · 105 min</div>
+                    <div>Total · 200 min</div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><div><strong id="module-count"></strong><small>Da base ao projeto</small></div></div>
+            <div class="metric"><div><strong id="lesson-count"></strong><small>Com exemplos e exercícios</small></div></div>
+            <div class="metric progress"><div>
+                <strong id="count"></strong>
+                <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0" aria-valuenow="0"><span id="bar"></span></div>
+                <small>Progresso neste navegador</small>
+            </div></div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <h2>Trilha de aprendizado</h2>
+                <div class="filters" role="group" aria-label="Filtrar por nível">
+                    <button aria-pressed="true" data-level="Todos">Todos</button>
+                    <button aria-pressed="false" data-level="Iniciante">Iniciante</button>
+                    <button aria-pressed="false" data-level="Intermediário">Intermediário</button>
+                    <button aria-pressed="false" data-level="Avançado">Avançado</button>
+                </div>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="projeto" class="project">
+            <h2>Relatório mensal que pode ser atualizado</h2>
+            <p>Consolide os arquivos mensais de uma pasta, relacione as matérias a uma categoria e gere um relatório por mês.</p>
+            <ul>
+                <li>Confirme 8 registros válidos nos arquivos de janeiro e fevereiro, somando 200 minutos.</li>
+                <li>Confira 95 minutos em janeiro e 105 em fevereiro.</li>
+                <li>Use a base bruta para verificar o descarte de três linhas inválidas.</li>
+                <li>Adicione o CSV de março, atualize e verifique o total de 215 minutos.</li>
+            </ul>
+            <div class="actions"><a class="button primary" href="#aula-12">Abrir a aula do projeto</a></div>
+        </section>
+    </main>
+    <footer class="wrap">
+        <a href="../../Excel/dist/index.html">Excel</a>
+        <a href="https://support.microsoft.com/pt-br/excel/power-query-for-excel-help">Ajuda do Power Query no Excel</a>
+        <a href="https://learn.microsoft.com/pt-br/powerquery-m/">Referência da linguagem M</a>
+    </footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button></div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+</html>
