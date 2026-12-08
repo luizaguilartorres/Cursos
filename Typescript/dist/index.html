@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS &amp; TS Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="curso.js"></script>
+<script defer src="app.js"></script>
+<header><strong>JS &amp; TS Lab</strong>
+    <nav><a href="#trilha">Aulas</a><a href="#projeto">Projeto</a></nav>
+</header>
+<main>
+    <section class="hero">
+        <div>
+            <h1>JavaScript<br><em>e TypeScript.</em></h1>
+            <p>Aprenda a programar com JavaScript e use TypeScript para verificar os tipos antes de executar.</p><a
+                class="button primary" id="start" href="#aula-1">Começar a trilha</a>
+        </div>
+        <pre>type Estado = "pendente" | "concluida";
+
+console.log(resumir(tarefas));
+// {"total":2,"pendentes":1}</pre>
+    </section>
+    <p id="progress" role="status"></p>
+    <section id="trilha">
+        <h2>Trilha de aprendizado</h2>
+        <div id="filters" role="group" aria-label="Filtrar trilha"><button aria-pressed="true">Todas</button><button
+                aria-pressed="false">JavaScript</button><button aria-pressed="false">TypeScript</button></div>
+        <div id="modules"></div>
+    </section>
+    <section class="panel" id="projeto">
+        <h2>Painel de tarefas</h2>
+        <p>Compare a mesma regra nas duas linguagens. Baixe as versões e execute os comandos das aulas 9 e 18.</p><a
+            class="button" download href="tarefas.js">Baixar tarefas.js</a> <a class="button" download
+            href="tarefas.ts">Baixar tarefas.ts</a>
+        <h3>Preparar o terminal</h3>
+        <p>Instale Node.js. Em uma pasta de prática, instale o TypeScript localmente.</p>
+        <pre>npm init -y
+npm install --save-dev typescript</pre><a href="https://nodejs.org/">Node.js</a> · <a
+            href="https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html">Manual do TypeScript</a>
+    </section>
+</main>
+<dialog id="lesson" aria-labelledby="title"><button id="close">Fechar</button>
+    <article id="content"></article>
+</dialog>
+
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Aprenda lógica de programação com exercícios de JavaScript e um editor no navegador.">
+    <title>Lógica Lab · Trilha de aprendizado</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="curso.js"></script>
+    <script defer src="python.js"></script><script defer src="especializacoes.js"></script><script defer src="app.js"></script>
+</head>
+
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="#"><span class="logo" aria-hidden="true">&lt;/&gt;</span><span>Lógica<span
+                        class="brand-accent">Lab</span></span></a>
+            <nav aria-label="Navegação principal"><a href="#trilha">Trilha</a><a href="#projeto">Projeto final</a></nav>
+            <a class="progress-link" href="#progresso"><span aria-hidden="true">◔</span> Meu progresso</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> CURSO DE PROGRAMAÇÃO</p>
+                <h1>Lógica de<br><em>programação.</em></h1>
+                <p>Escolha a linguagem para acompanhar os exemplos, exercícios e dicas.</p><div class="language"><label for="language">Linguagem</label> <select id="language"><option value="javascript">JavaScript</option><option value="python">Python</option></select><small id="language-note"></small></div>
+                <div class="actions"><a class="button primary" id="start" href="#aula-1"><span
+                            aria-hidden="true">▷</span> Começar a trilha</a></div>
+            </div>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>app.js</span></div>
+                <div class="terminal-body">
+                    <div><span class="sign">let</span> minutos = 0;</div>
+                    <div><span class="sign">for</span> (const sessão of [25, 15, 20]) {</div>
+                    <div class="address">minutos += sessão;</div>
+                    <div>}</div><br>
+                    <div>console.log(minutos); <span class="muted">// 60</span></div>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard" id="progresso" aria-label="Meu progresso">
+            <div class="metric"><span class="metric-icon purple" aria-hidden="true">▤</span>
+                <div><strong id="module-count">6 módulos</strong><small>Fundamentos ao projeto</small></div>
+            </div>
+            <div class="metric"><span class="metric-icon lime" aria-hidden="true">▷</span>
+                <div><strong id="lesson-count">18 aulas</strong><small>Com código e exercícios</small></div>
+            </div>
+            <div class="metric progress"><span class="metric-icon peach" aria-hidden="true">◔</span>
+                <div><strong id="count">0 de 18 concluídas</strong>
+                    <div class="meter" role="progressbar" aria-label="Aulas concluídas" aria-valuemin="0"
+                        aria-valuemax="18" aria-valuenow="0"><span id="bar"></span></div><small>Progresso neste
+                        navegador</small>
+                </div>
+            </div>
+        </section>
+        <section id="trilha" class="track">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">PLANO DE ESTUDOS</p>
+                    <h2>Trilha de aprendizado</h2>
+                </div>
+                <div class="filters" role="group" aria-label="Filtrar por nível"><button aria-pressed="true"
+                        data-level="Todos">Todos</button><button aria-pressed="false"
+                        data-level="Iniciante">Iniciante</button><button aria-pressed="false"
+                        data-level="Intermediário">Intermediário</button><button aria-pressed="false"
+                        data-level="Avançado">Avançado</button></div>
+            </div>
+            <div id="modules" class="modules"></div>
+        </section>
+        <section id="projeto" class="project">
+            <p class="eyebrow">PROJETO FINAL</p>
+            <h2>Relatório de tempo de estudo</h2>
+            <p>Transforme uma lista de sessões em um relatório que mostra quanto tempo você estudou, como esse tempo se divide por matéria e se você atingiu sua meta.</p>
+            <h3>Critérios de entrega</h3>
+            <ul>
+                <li>Some os minutos e conte as sessões.</li>
+                <li>Agrupe sessões da mesma matéria e calcule seus subtotais.</li>
+                <li>Compare o total com a meta e valide durações e metas inválidas.</li>
+                <li>Teste uma lista vazia e um total exatamente igual à meta.</li>
+            </ul><a class="button primary" href="#aula-18">Abrir a aula do projeto</a>
+        </section>
+    </main>
+    <footer class="wrap">Lógica Lab <span>·</span> Curso prático em português</footer>
+    <dialog id="lesson" aria-labelledby="lesson-title">
+        <div class="dialog-top"><span id="lesson-label"></span><button id="close" aria-label="Fechar aula">×</button>
+        </div>
+        <article tabindex="-1" id="lesson-content"></article>
+    </dialog>
+    <noscript>Ative o JavaScript para navegar pelas aulas e salvar seu progresso.</noscript>
+</body>
+
+</html>

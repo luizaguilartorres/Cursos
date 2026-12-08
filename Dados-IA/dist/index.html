@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Curso prático de análise de dados, automação e machine learning com Python e SQL.">
+  <title>Dados e Inteligência Artificial · Dados &amp; IA Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="curso.js"></script><script defer src="app.js"></script>
+  <script defer src="dados-lab.js"></script><script defer src="laboratorio.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true">IA</span> Dados &amp; IA Lab</a>
+  <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#laboratorio">Laboratório</a><a href="#projeto">Projeto</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">CURSO DE DADOS E INTELIGÊNCIA ARTIFICIAL</p>
+      <h1>Dos dados<br><em>ao primeiro modelo.</em></h1>
+      <p>Analise tabelas com Python e SQL, automatize relatórios e avalie previsões de machine learning com dados fictícios.</p>
+      <div class="actions"><a id="start" class="button primary" href="#aula-1">Começar a trilha</a><a class="button secondary" href="#laboratorio">Experimentar o modelo</a></div>
+    </div>
+    <figure class="flow">
+      <figcaption>O que você vai construir</figcaption>
+      <ol>
+        <li><span class="flow-icon" aria-hidden="true">▤</span><div><strong>Dados analisados</strong><small>CSV validado e consultas SQLite</small></div></li>
+        <li><span class="flow-icon" aria-hidden="true">↻</span><div><strong>Relatório automático</strong><small>Um comando para refazer a análise</small></div></li>
+        <li><span class="flow-icon" aria-hidden="true">↗</span><div><strong>Modelo avaliado</strong><small>Previsões comparadas com uma referência</small></div></li>
+      </ol>
+    </figure>
+  </section>
+  <section class="progress" aria-label="Meu progresso">
+    <div><strong id="progress-text">0 de 21 aulas concluídas</strong><small>Progresso salvo neste navegador</small></div>
+    <progress id="progress-bar" value="0" max="21" aria-label="Aulas concluídas"></progress>
+  </section>
+  <section class="section" id="trilha">
+    <div class="section-header"><div><p class="eyebrow">TRILHA DE APRENDIZADO</p><h2>Da análise à avaliação</h2></div>
+    <div class="filters" role="group" aria-label="Filtrar módulos por assunto">
+      <button data-track="Todas" aria-pressed="true">Todas</button><button data-track="Base" aria-pressed="false">Base</button><button data-track="Python" aria-pressed="false">Python</button><button data-track="SQL" aria-pressed="false">SQL</button><button data-track="Automação" aria-pressed="false">Automação</button><button data-track="Machine learning" aria-pressed="false">Machine learning</button><button data-track="Projeto" aria-pressed="false">Projeto</button>
+    </div></div>
+    <div id="modules" class="modules"></div>
+  </section>
+  <section class="section project lab" id="laboratorio">
+    <div>
+      <p class="eyebrow">LABORATÓRIO INTERATIVO</p><h2>Estime o tempo de uma lista</h2>
+      <p>O laboratório usa 48 listas fictícias. Mude a divisão de teste e compare a regressão com uma previsão que usa sempre a média do treino.</p>
+      <div class="lab-controls">
+        <label for="split">Dados reservados para teste <output id="split-value" for="split"></output></label>
+        <input id="split" type="range" min="10" max="50" step="5" value="25">
+        <label for="questions">Questões na lista <output id="question-value" for="questions"></output></label>
+        <input id="questions" type="range" min="4" max="30" value="16">
+        <label for="model">Modelo exibido</label>
+        <select id="model"><option value="linear">Regressão linear</option><option value="mean">Média do treino</option></select>
+      </div>
+      <div class="estimation"><small>Tempo estimado para a lista</small><strong id="estimate"></strong><small id="sample-counts"></small></div>
+    </div>
+    <div class="project-steps analysis-results">
+      <h3>Desempenho no teste</h3>
+      <div class="stats"><div><small>MAE da regressão</small><strong id="mae-linear"></strong></div><div><small>MAE da média</small><strong id="mae-mean"></strong></div></div>
+      <p class="helper">MAE é o erro absoluto médio, em minutos. Quanto menor, mais próximas as previsões ficaram dos valores reais neste teste.</p>
+      <h3>Real e previsto</h3>
+      <p class="helper">Até seis listas do conjunto de teste.</p>
+      <ul id="predictions"></ul>
+    </div>
+  </section>
+  <section class="section project" id="projeto">
+    <div><p class="eyebrow">PROJETO FINAL</p><h2>Relatório de listas de exercícios</h2><p>Valide um CSV, consulte as faixas de duração em SQLite e compare dois modelos. O pacote inclui os dados fictícios, a automação em Python e os testes.</p>
+    <div class="actions"><a class="button primary" href="projeto-dados-ia.zip" download>Baixar projeto completo</a><a class="button secondary" href="#aula-19">Abrir a aula do projeto</a></div></div>
+    <div class="project-steps"><h3>Execute com Python 3.10+</h3><ol><li>Extraia o ZIP e abra o terminal na pasta.</li><li>Rode <code>python pipeline.py</code>.</li><li>Abra <code>saida/relatorio.json</code> e compare os erros.</li></ol><a href="projeto/listas.csv" download>Baixar só o CSV</a></div>
+  </section>
+  <section class="section" id="biblioteca">
+    <p class="eyebrow">CURSOS RELACIONADOS</p><h2>Revise os fundamentos</h2>
+    <div class="reference-list"><a href="../../Logica/dist/index.html">Lógica de programação</a> <a href="../../Python/dist/index.html">Python</a> <a href="../../Banco%20de%20dados/dist/index.html">SQL, HTTP e APIs</a> <a href="../../Git-Github/dist/index.html">Git e GitHub</a> <a href="../../desenvolvimento-web/dist/index.html">Desenvolvimento Web</a></div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <a href="https://docs.python.org/3/library/csv.html">CSV no Python</a>
+  <a href="https://sqlite.org/lang_select.html">Consultas SQLite</a>
+  <a href="https://scikit-learn.org/stable/modules/model_evaluation.html">Avaliação no scikit-learn</a>
+  <a href="https://scikit-learn.org/stable/common_pitfalls.html">Armadilhas de avaliação</a>
+</footer>
+<dialog id="lesson" aria-labelledby="lesson-title">
+  <div class="dialog-bar"><span id="lesson-label"></span><button id="close" type="button">Fechar</button></div>
+  <article id="lesson-content"></article>
+</dialog>
+<noscript>Ative o JavaScript para usar o laboratório e abrir as aulas.</noscript>
+</body>
+</html>

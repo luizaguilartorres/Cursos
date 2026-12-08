@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Curso prático de desenvolvimento web com percursos de front-end, back-end e full-stack.">
+  <title>Desenvolvimento Web · Web Stack Lab</title>
+  <link rel="stylesheet" href="style.css"><script defer src="curso.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="#"><span aria-hidden="true" class="mark">&lt;/&gt;</span> Web Stack Lab</a>
+  <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#projeto">Projeto</a><a href="#biblioteca">Cursos relacionados</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">CURSO DE DESENVOLVIMENTO WEB</p>
+      <h1>Da interface<br><em>ao banco de dados.</em></h1>
+      <p>Aprenda a construir sites e aplicações web com HTML, CSS, JavaScript, TypeScript, Python e SQL. Veja onde Java e C# também entram na arquitetura.</p>
+      <div class="actions"><a id="start" class="button primary" href="#aula-1">Começar a trilha</a><a class="button secondary" href="projeto/index.html?demo=1">Testar o painel</a></div>
+    </div>
+    <figure class="flow">
+      <figcaption>O caminho de uma tarefa</figcaption>
+      <ol>
+        <li><span class="flow-icon" aria-hidden="true">&lt;/&gt;</span><div><strong>Navegador</strong><small>HTML, CSS e JavaScript</small></div></li>
+        <li><span class="flow-icon" aria-hidden="true">{ }</span><div><strong>API</strong><small>HTTP, JSON e regras de negócio</small></div></li>
+        <li><span class="flow-icon" aria-hidden="true">▤</span><div><strong>Banco de dados</strong><small>Consultas e registros em SQLite</small></div></li>
+      </ol>
+    </figure>
+  </section>
+  <section class="progress" aria-label="Meu progresso">
+    <div><strong id="progress-text">0 de 21 aulas concluídas</strong><small>Progresso salvo neste navegador</small></div>
+    <progress id="progress-bar" value="0" max="21" aria-label="Aulas concluídas"></progress>
+  </section>
+  <section class="section" id="trilha">
+    <div class="section-header"><div><p class="eyebrow">TRILHA DE APRENDIZADO</p><h2>Escolha seu percurso</h2></div>
+    <div class="filters" role="group" aria-label="Filtrar módulos por percurso">
+      <button data-track="Todas" aria-pressed="true">Todas</button><button data-track="Base" aria-pressed="false">Base</button><button data-track="Front-end" aria-pressed="false">Front-end</button><button data-track="Back-end" aria-pressed="false">Back-end</button><button data-track="Full-stack" aria-pressed="false">Full-stack</button>
+    </div></div>
+    <div id="modules" class="modules"></div>
+  </section>
+  <section class="section project" id="projeto">
+    <div><p class="eyebrow">PROJETO FINAL</p><h2>Painel de estudos</h2><p>Cadastre, conclua e filtre tarefas. Na versão conectada, o navegador fala com uma API em Python e os dados ficam gravados em SQLite.</p>
+    <div class="actions"><a class="button primary" href="projeto/index.html?demo=1">Abrir demonstração</a><a class="button secondary" href="painel-de-estudos.zip" download>Baixar projeto completo</a></div></div>
+    <div class="project-steps"><h3>Rode a versão completa</h3><ol><li>Extraia o ZIP e abra um terminal na pasta dos arquivos.</li><li>Com Python 3.10 ou superior, rode <code>python servidor.py</code>.</li><li>Abra <code>http://127.0.0.1:8000/</code> e teste a API.</li></ol><a href="#aula-16">Ver a aula de integração</a></div>
+  </section>
+  <section class="section" id="biblioteca">
+    <p class="eyebrow">CURSOS RELACIONADOS</p><h2>Aprofunde os fundamentos</h2><p>Use estes cursos locais para praticar um assunto antes de voltar ao projeto.</p>
+    <div class="reference-list"><a href="../../Logica/dist/index.html">Lógica de programação</a>
+<a href="../../Programa%C3%A7%C3%A3o%20Orientada%20a%20Objeto/dist/index.html">Orientação a objetos</a>
+<a href="../../js-ts-lab/dist/index.html">JavaScript e TypeScript</a>
+<a href="../../Banco%20de%20dados/dist/index.html">SQL, HTTP e APIs</a>
+<a href="../../Git-Github/dist/index.html">Git e GitHub</a>
+<a href="../../Python/dist/index.html">Python</a>
+<a href="../../Django/dist/index.html">Django</a>
+<a href="../../Java/dist/index.html">Java</a>
+<a href="../../C%23/dist/index.html">C#</a></div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview">HTTP na MDN</a>
+  <a href="https://docs.djangoproject.com/en/5.2/intro/tutorial01/">Django</a>
+  <a href="https://spring.io/guides/gs/rest-service">Spring Boot</a>
+  <a href="https://learn.microsoft.com/aspnet/core/tutorials/min-web-api">ASP.NET Core</a>
+</footer>
+<dialog id="lesson" aria-labelledby="lesson-title">
+  <div class="dialog-bar"><span id="lesson-label"></span><button id="close" type="button">Fechar</button></div>
+  <article id="lesson-content"></article>
+</dialog>
+<noscript>Ative o JavaScript para abrir as aulas e registrar seu progresso.</noscript>
+</body>
+</html>

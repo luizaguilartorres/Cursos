@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de estudos</title><link rel="stylesheet" href="app.css"><script defer src="app.js"></script></head>
+<body>
+<main>
+  <p class="mode" id="modo"></p>
+  <h1>Painel de estudos</h1>
+  <form id="cadastro">
+    <label for="titulo">Nova tarefa</label>
+    <div class="fields"><input id="titulo" name="titulo" maxlength="80" required placeholder="Ex.: Praticar CSS Grid"><button>Adicionar</button></div>
+  </form>
+  <div class="toolbar">
+    <label for="filtro">Filtrar</label>
+    <select id="filtro"><option value="todas">Todas</option><option value="pendentes">Pendentes</option><option value="concluidas">Concluídas</option></select>
+    <button type="button" id="recarregar">Recarregar</button>
+  </div>
+  <p id="status" role="status"></p>
+  <ul id="tarefas"></ul>
+</main>
+</body>
+</html>

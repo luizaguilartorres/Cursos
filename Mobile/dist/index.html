@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Curso prático de desenvolvimento mobile para Android e iOS com React Native, Expo e TypeScript.">
+  <title>Mobile Lab · Android e iOS</title>
+  <link rel="stylesheet" href="style.css"><script defer src="curso.js"></script><script defer src="app.js"></script><script defer src="demo.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true">▯</span> Mobile Lab</a>
+  <nav aria-label="Navegação principal"><a href="#trilha">Aulas</a><a href="#laboratorio">Demonstração</a><a href="#projeto">Projeto</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">CURSO DE DESENVOLVIMENTO MOBILE</p>
+      <h1>Crie apps para<br><em>Android e iOS.</em></h1>
+      <p>Reaproveite JavaScript e TypeScript para montar telas em React Native, salvar dados no aparelho e testar a experiência nas duas plataformas.</p>
+      <div class="actions"><a id="start" class="button primary" href="#aula-1">Começar a trilha</a><a class="button secondary" href="#projeto">Ver projeto final</a></div>
+    </div>
+    <section class="phone" id="laboratorio" aria-labelledby="phone-title">
+      <p class="eyebrow">DEMONSTRAÇÃO NO NAVEGADOR</p>
+      <h2 id="phone-title">Cartões de estudo</h2>
+      <p id="demo-progress"></p>
+      <div class="phone-card">
+        <small id="demo-position"></small>
+        <h3 id="demo-question"></h3>
+        <p id="demo-answer" hidden></p>
+        <p id="demo-status" role="status"></p>
+        <div class="actions">
+          <button type="button" class="button primary" id="demo-reveal" aria-expanded="false" aria-controls="demo-answer">Ver resposta</button>
+          <button type="button" class="button secondary" id="demo-next">Próximo</button>
+          <button type="button" class="button secondary" id="demo-review" hidden>Marcar revisado</button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section class="progress" aria-label="Meu progresso">
+    <div><strong id="progress-text">0 de 21 aulas concluídas</strong><small>Progresso salvo neste navegador</small></div>
+    <progress id="progress-bar" value="0" max="21" aria-label="Aulas concluídas"></progress>
+  </section>
+  <section class="section" id="trilha">
+    <div class="section-header"><div><p class="eyebrow">TRILHA DE APRENDIZADO</p><h2>Do componente ao aplicativo</h2></div>
+    <div class="filters" role="group" aria-label="Filtrar módulos por assunto">
+      <button data-track="Todas" aria-pressed="true">Todas</button><button data-track="Base" aria-pressed="false">Base</button><button data-track="Interface" aria-pressed="false">Interface</button><button data-track="Dados e APIs" aria-pressed="false">Dados e APIs</button><button data-track="Publicação" aria-pressed="false">Publicação</button><button data-track="Projeto" aria-pressed="false">Projeto</button>
+    </div></div>
+    <div id="modules" class="modules"></div>
+  </section>
+  <section class="section project" id="projeto">
+    <div><p class="eyebrow">PROJETO FINAL</p><h2>Seu app de cartões</h2><p>Crie cartões, revele respostas e marque itens revisados. O aplicativo em React Native guarda os dados no aparelho com AsyncStorage.</p>
+    <div class="actions"><a class="button primary" href="projeto-mobile.zip" download>Baixar projeto completo</a><a class="button secondary" href="#aula-20">Abrir a aula do projeto</a></div></div>
+    <div class="project-steps"><h3>Rode com Expo</h3><ol><li>Extraia o ZIP e abra um terminal na pasta.</li><li>Com Node.js LTS, execute <code>npm install</code> e <code>npm start</code>.</li><li>Abra no aparelho ou emulador compatível. Para praticar na web, rode <code>npm run web</code>.</li></ol></div>
+  </section>
+  <section class="section" id="biblioteca">
+    <p class="eyebrow">CURSOS RELACIONADOS</p><h2>Revise os fundamentos</h2>
+    <div class="reference-list"><a href="../../kotlin-lab/dist/index.html">Kotlin para Android</a> <a href="../../swift-lab/dist/index.html">Swift para iOS</a> <a href="../../multiplataforma-lab/dist/index.html">Flutter e React Native</a> <a href="../../Logica/dist/index.html">Lógica de programação</a> <a href="../../js-ts-lab/dist/index.html">JavaScript e TypeScript</a> <a href="../../desenvolvimento-web/dist/index.html">Desenvolvimento Web</a> <a href="../../Banco%20de%20dados/dist/index.html">SQL, HTTP e APIs</a> <a href="../../Git-Github/dist/index.html">Git e GitHub</a></div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <a href="https://docs.expo.dev/get-started/create-a-project/">Expo</a>
+  <a href="https://docs.expo.dev/workflow/ios-simulator/">Simulador de iOS</a>
+  <a href="https://reactnative.dev/docs/accessibility">Acessibilidade no React Native</a>
+  <a href="https://docs.expo.dev/versions/latest/sdk/async-storage/">AsyncStorage</a>
+</footer>
+<dialog id="lesson" aria-labelledby="lesson-title">
+  <div class="dialog-bar"><span id="lesson-label"></span><button id="close" type="button">Fechar</button></div>
+  <article id="lesson-content"></article>
+</dialog>
+<noscript>Ative o JavaScript para usar a demonstração e abrir as aulas.</noscript>
+</body></html>

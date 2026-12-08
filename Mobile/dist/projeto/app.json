@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Cartões de estudo",
+    "slug": "cartoes-de-estudo-lab",
+    "version": "1.0.0",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.mobilelab.cartaosdeestudo"
+    },
+    "ios": {
+      "bundleIdentifier": "com.mobilelab.cartaosdeestudo"
+    }
+  }
+}
